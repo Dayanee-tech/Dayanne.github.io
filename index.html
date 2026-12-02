@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Arcano: uma linguagem de programação feita de tarô, mangá, anime e jogos de PC.">
+<title>Arcano — uma linguagem de programação</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="logo" href="#inicio">🔮 Arcano</a>
+<nav><a href="#playground">Playground</a><a href="#comandos">Comandos</a><a href="#baralhos">Baralhos</a><a href="#sobre">Sobre</a></nav>
+</div></header>
+<main>
+<section class="hero" id="inicio">
+<h1>Programe como quem lê as cartas.</h1>
+<p class="sub">Arcano é uma linguagem de programação feita de tarô, capítulos de mangá, maratonas de anime e a vida de quem joga no PC. Escreva um feitiço e veja o resultado na hora.</p>
+<a class="cta" href="#playground">Experimentar agora</a> <a class="cta ghost" href="#comandos">Ver os comandos</a>
+</section>
+
+<section id="playground">
+<h2>Playground</h2>
+<div class="bar" role="group" aria-label="Exemplos">
+<button data-ex="0">Olá, Arcano</button>
+<button data-ex="1">Leitura de tarô</button>
+<button data-ex="2">Maratona de anime</button>
+<button data-ex="3">Quest de RPG</button>
+<button data-ex="4">Estante de livros</button>
+<button data-ex="5">Baralho completo</button>
+<button data-ex="6">Gacha</button>
+<button data-ex="7">Save, twist e isekai</button>
+<button data-ex="8">Baralho cigano</button>
+<button class="run" id="run">Executar</button>
+</div>
+
+<div class="grid">
+<div class="box"><textarea id="src" spellcheck="false" aria-label="Código Arcano"></textarea></div>
+<div class="box"><h3>Saída</h3><div id="out" aria-live="polite"></div><div class="mesa" id="mesa" aria-label="Cartas tiradas"></div></div>
+</div>
+</section>
+
+<section id="comandos">
+<h2>Comandos</h2>
+<div class="cards">
+<article class="card"><h3>🃏 Tarô</h3><p>Sorteie cartas e leia o que a mesa diz.</p><p><code>tirar carta</code><br><code>tirar arcano</code><br><code>tirar cigana</code></p></article>
+<article class="card"><h3>📚 Livros e mangá</h3><p>Funções são capítulos, e listas são estantes.</p><p><code>capítulo nome(a) … fim</code><br><code>ler nome(1)</code><br><code>estante x = [...]</code><br><code>empilhar</code> e <code>cada … em …</code></p></article>
+<article class="card"><h3>📺 Anime</h3><p>Repita em temporadas, mude de mundo, vire a trama.</p><p><code>episódios 3 … fim</code><br><code>isekai … fim</code><br><code>plot twist x</code></p></article>
+<article class="card"><h3>🎮 Jogos de PC</h3><p>Variáveis viram atributos, com save e sorte.</p><p><code>guardar</code>, <code>buff</code>, <code>nerf</code><br><code>salvar jogo</code> / <code>carregar jogo</code><br><code>gacha banner</code>, <code>sortear(20)</code></p></article>
+</div>
+<details class="ref"><summary>Referência completa</summary>
+<table>
+<tr><th>Comando</th><th>O que faz</th><th>Vem de</th></tr>
+<tr><td><code>guardar x = 5</code></td><td>Cria ou muda uma variável</td><td>Save do jogo</td></tr>
+<tr><td><code>buff x 2</code> / <code>nerf x 2</code></td><td>Soma ou subtrai do valor de x</td><td>Patch notes</td></tr>
+<tr><td><code>dizer "oi"</code></td><td>Mostra um texto ou valor</td><td>Diálogo de personagem</td></tr>
+<tr><td><code>episódios 3 … fim</code></td><td>Repete 3 vezes; a variável <code>ep</code> conta de 1 a 3</td><td>Maratona de anime</td></tr>
+<tr><td><code>se cond … senão … fim</code></td><td>Decide um caminho. Use <code>e</code>, <code>ou</code>, <code>não</code></td><td>Escolha de rota</td></tr>
+<tr><td><code>capítulo nome(a, b) … fim</code></td><td>Define uma função. <code>devolver</code> entrega o resultado</td><td>Capítulo de mangá</td></tr>
+<tr><td><code>ler nome(1, 2)</code></td><td>Chama um capítulo. Dentro de expressões, use só <code>nome(1, 2)</code></td><td>Abrir o livro</td></tr>
+<tr><td><code>tirar carta</code></td><td>Sorteia uma das 78 cartas e define <code>carta</code>, <code>naipe</code>, <code>sentido</code> e <code>numero</code></td><td>Tarô</td></tr>
+<tr><td><code>tirar arcano</code></td><td>Igual, mas só entre os 22 arcanos maiores</td><td>Tarô</td></tr>
+<tr><td><code>tirar cigana</code></td><td>Sorteia uma das 36 cartas do Baralho Cigano (Lenormand). Define <code>carta</code>, <code>naipe</code> e <code>numero</code>; essas cartas não têm sentido invertido</td><td>Baralho Cigano</td></tr>
+<tr><td><code>sortear(n)</code></td><td>Número aleatório de 1 a n (um dado)</td><td>RPG de mesa</td></tr>
+<tr><td><code>estante livros = ["Duna", "Berserk"]</code></td><td>Cria uma lista. Acesse itens com <code>livros[0]</code></td><td>Estante de livros</td></tr>
+<tr><td><code>empilhar livros "Sandman"</code></td><td>Adiciona um item ao fim da estante</td><td>Pilha de leitura</td></tr>
+<tr><td><code>cada livro em livros … fim</code></td><td>Percorre a estante item por item</td><td>Lendo um por um</td></tr>
+<tr><td><code>tamanho(l)</code>, <code>embaralhar(l)</code>, <code>escolher(l)</code></td><td>Quantidade de itens, cópia embaralhada, item aleatório</td><td>Baralho e estante</td></tr>
+<tr><td><code>gacha banner</code></td><td>Sorteia um item da lista; define <code>premio</code>, <code>estrelas</code> (3 a 5) e <code>raridade</code></td><td>Gacha</td></tr>
+<tr><td><code>salvar jogo</code> / <code>carregar jogo</code></td><td>Guarda e restaura todas as variáveis do momento</td><td>Save e load</td></tr>
+<tr><td><code>plot twist x</code></td><td>Inverte x: número vira negativo, texto de trás para frente, verdade vira falso, lista de ponta-cabeça</td><td>Reviravolta</td></tr>
+<tr><td><code>isekai … fim</code></td><td>Executa num mundo novo e vazio; o que nasce lá não existe no mundo real</td><td>Isekai</td></tr>
+<tr><td><code># texto</code></td><td>Comentário</td><td>Anotação na margem</td></tr>
+</table>
+<p class="nota">Acentos são opcionais: <code>capitulo</code> e <code>episodios</code> também funcionam.</p>
+</details>
+</section>
+
+<section id="baralhos">
+<h2>Baralhos</h2>
+<div class="cards">
+<div class="card stat"><b>22</b><p>Arcanos maiores, de O Louco a O Mundo.</p></div>
+<div class="card stat"><b>78</b><p>Cartas do tarô completo, com os arcanos menores.</p></div>
+<div class="card stat"><b>36</b><p>Cartas do Baralho Cigano (Lenormand), sem sentido invertido.</p></div>
+</div>
+</section>
+
+<section id="sobre">
+<h2>Sobre</h2>
+<p class="sub">A Arcano é um projeto criativo: a linguagem tem interpretador próprio, escrito em JavaScript no arquivo <code>script.js</code>. Para criar um comando novo, adicione uma linha no <code>parse</code> e um <code>case</code> no <code>exec</code>.</p>
+</section>
+</main>
+<footer><div class="in">Arcano · feita com HTML, CSS e JavaScript · 🔮</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
